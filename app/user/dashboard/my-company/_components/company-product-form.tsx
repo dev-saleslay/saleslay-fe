@@ -58,7 +58,7 @@ export function CompanyProductForm() {
   useEffect(() => {
     const loadCompany = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/company", { cache: "no-store" });
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/company`, { cache: "no-store" });
         const data = (await response.json()) as { company?: Partial<CompanyProfileFormData>; error?: string };
         if (!response.ok || !data.company) {
           throw new Error(data.error || "Failed to load company profile");
@@ -89,7 +89,7 @@ export function CompanyProductForm() {
     setSaving(true);
     setStatusMessage("");
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/company", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/company`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

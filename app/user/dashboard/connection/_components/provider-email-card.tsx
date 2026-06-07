@@ -127,7 +127,7 @@ export function ProviderEmailCard({
       setBusy(true);
       setError(null);
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/provider", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/provider`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ provider }),
@@ -167,7 +167,7 @@ export function ProviderEmailCard({
         const body: { apiKey?: string; fromEmail?: string } = {};
         if (sgKey.trim()) body.apiKey = sgKey.trim();
         body.fromEmail = sgFrom.trim();
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/sendgrid-credentials", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/sendgrid-credentials`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
@@ -181,7 +181,7 @@ export function ProviderEmailCard({
         const body: { apiKey?: string; fromEmail?: string } = {};
         if (rsKey.trim()) body.apiKey = rsKey.trim();
         body.fromEmail = rsFrom.trim();
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/resend-credentials", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/resend-credentials`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
@@ -205,7 +205,7 @@ export function ProviderEmailCard({
     setTestSuccess(null);
     setTestError(null);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/test", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/email/test`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(testTo.trim() ? { to: testTo.trim() } : {}),

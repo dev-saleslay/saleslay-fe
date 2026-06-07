@@ -80,7 +80,7 @@ export function TwilioMessagingCard({ demoReadOnly = false, ...m }: TwilioMessag
     setTestSuccess(null);
     setTestError(null);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/sms/test", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/sms/test`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ to: testTo.trim() }),

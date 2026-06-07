@@ -367,7 +367,7 @@ export function WorkflowPageClient() {
     }
     setInProgressLoading(true);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/workflow/in-progress", { cache: "no-store" });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/workflow/in-progress`, { cache: "no-store" });
       const data = (await res.json()) as { items?: InProgressRow[] };
       if (res.ok && Array.isArray(data.items)) setInProgressRows(data.items);
       else setInProgressRows([]);
@@ -584,7 +584,7 @@ export function WorkflowPageClient() {
 
     void (async () => {
       try {
-        const res1 = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/workflow/test-sequence", {
+        const res1 = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/workflow/test-sequence`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
@@ -619,7 +619,7 @@ export function WorkflowPageClient() {
             setSequencePhase("step2");
             setSequenceMessage("Sending follow-up touch…");
             try {
-              const res2 = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/workflow/test-sequence", {
+              const res2 = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/workflow/test-sequence`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "same-origin",

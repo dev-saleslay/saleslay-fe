@@ -67,7 +67,7 @@ export function ProfileTab() {
   useEffect(() => {
     const loadProfile = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/profile", { cache: "no-store" });
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/profile`, { cache: "no-store" });
         const data = (await response.json()) as { profile?: Partial<ProfileFormData>; error?: string };
         if (!response.ok || !data.profile) {
           throw new Error(data.error || "Failed to load profile");
@@ -103,7 +103,7 @@ export function ProfileTab() {
     setSaving(true);
     setStatusMessage("");
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/profile", {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/settings/profile`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editablePayload),

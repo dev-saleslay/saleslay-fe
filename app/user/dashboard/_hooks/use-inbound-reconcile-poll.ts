@@ -21,7 +21,7 @@ export function useInboundReconcilePoll(onAfter?: () => void | Promise<void>) {
 
     const tick = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/user/inbound/reconcile", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/user/inbound/reconcile`, {
           method: "POST",
           credentials: "same-origin",
         });

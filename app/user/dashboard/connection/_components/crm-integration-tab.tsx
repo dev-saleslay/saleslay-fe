@@ -86,7 +86,7 @@ export function CrmIntegrationTab({
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/crm/hubspot/disconnect", { method: "POST" });
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/crm/hubspot/disconnect`, { method: "POST" });
       const data = (await response.json()) as { success?: boolean; error?: string };
       if (!response.ok || !data.success) {
         throw new Error(data.error || "Failed to disconnect.");

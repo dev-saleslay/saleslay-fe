@@ -57,7 +57,7 @@ export function ConnectionPageClient() {
       return;
     }
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/connection/status", { cache: "no-store" });
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/connection/status`, { cache: "no-store" });
       const data = (await response.json()) as StatusPack & { error?: string };
       if (!response.ok) {
         setPack(null);

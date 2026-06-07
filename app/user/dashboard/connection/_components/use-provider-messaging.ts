@@ -102,7 +102,7 @@ export function useProviderMessaging(onPersistedChange?: () => void) {
     setLoading(true);
     setDialogError(null);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/twilio-connection", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/twilio-connection`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accountSid: accountSid.trim(), authToken: authToken.trim() }),
@@ -131,7 +131,7 @@ export function useProviderMessaging(onPersistedChange?: () => void) {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/workspace", { method: "DELETE" });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/workspace`, { method: "DELETE" });
       const data = (await res.json()) as { message?: string };
       if (!res.ok && !data.message) {
         throw new Error("Could not disconnect.");
@@ -153,7 +153,7 @@ export function useProviderMessaging(onPersistedChange?: () => void) {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/sms-number", { method: "POST" });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/messaging/sms-number`, { method: "POST" });
       const data = (await res.json()) as { message?: string | null };
       if (!res.ok && !data.message) {
         throw new Error("Could not link an SMS number.");

@@ -10,7 +10,7 @@ export type SavedUserTemplate = {
 };
 
 export async function fetchSavedTemplates(): Promise<SavedUserTemplate[]> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/user/saved-templates", { cache: "no-store" });
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/user/saved-templates`, { cache: "no-store" });
   if (!res.ok) {
     if (res.status === 401) return [];
     throw new Error("Could not load saved templates.");
@@ -26,7 +26,7 @@ export async function fetchSavedTemplates(): Promise<SavedUserTemplate[]> {
 export async function saveAlignedTemplate(
   sourceId: OneMonthTemplate["id"],
 ): Promise<{ template: SavedUserTemplate; usedOpenAI: boolean }> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/user/saved-templates", {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/api/user/saved-templates`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ sourceId }),
